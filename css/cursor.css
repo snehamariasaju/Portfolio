@@ -1,0 +1,19 @@
+/* Custom cursor (see js/cursor.js). Only active for mouse/trackpad users. */
+.has-cursor,.has-cursor *{cursor:none!important}
+.cursor-dot,.cursor-ring{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .25s}
+.cursor-on .cursor-dot,.cursor-on .cursor-ring{opacity:1}
+.cursor-dot{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;mix-blend-mode:difference;transition:opacity .25s,scale .2s}
+.cursor-ring{--s:36px;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border:1.5px solid #fff;border-radius:50%;
+  mix-blend-mode:difference;display:grid;place-items:center;
+  transition:opacity .25s,width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),margin .3s cubic-bezier(.2,.8,.2,1),background-color .25s,border-color .25s,scale .2s}
+.cursor-label{font:600 12px/1 IBM Plex Mono,monospace;letter-spacing:.04em;opacity:0;transition:opacity .2s}
+/* over links and buttons: ring swells into a filled disc */
+.cursor-ring[data-state=link]{--s:58px;background:#fff}
+.cursor-on:has(.cursor-ring[data-state=link]) .cursor-dot{scale:0}
+/* over cards / the badge: solid sage pill with a word */
+.cursor-ring[data-state=label]{--s:68px;mix-blend-mode:normal;background:#a8c5a5;border-color:#a8c5a5;color:#171717}
+.cursor-ring[data-state=label] .cursor-label{opacity:1}
+.cursor-on:has(.cursor-ring[data-state=label]) .cursor-dot{scale:0}
+.cursor-ring.down{scale:.78}
+.cursor-trail{position:fixed;z-index:9998;pointer-events:none;font-size:14px;line-height:1}
+@media (prefers-reduced-motion:reduce){.cursor-ring,.cursor-dot{transition:opacity .25s}}

@@ -1,0 +1,63 @@
+#moments{position:relative}
+.doodle{position:absolute;color:var(--acc);opacity:.5;pointer-events:none;font-size:34px}
+.spark{position:fixed;z-index:30;pointer-events:none;font-size:18px}
+@media (prefers-reduced-motion:no-preference){.doodle{animation:float 5s ease-in-out infinite alternate}}
+@keyframes float{to{transform:translateY(-26px) rotate(40deg)}}
+
+/* ---- skewed carousel (js/moments.js) ---- */
+#moments.sk-on .gallery{display:none}
+.sk{--w:clamp(220px,24vw,290px);margin-top:28px;-webkit-user-select:none;user-select:none}
+.sk-stage{position:relative;height:calc(var(--w)*4/3 + 64px);perspective:900px;touch-action:pan-y}
+.sk-card{position:absolute;left:50%;top:30px;width:var(--w);margin-left:calc(var(--w)/-2);aspect-ratio:3/4;padding:0;border:0;background:none;text-align:left;
+  will-change:transform;-webkit-tap-highlight-color:transparent}
+.sk-card:focus-visible{outline:none}
+.sk-card:focus-visible .sk-paper{outline:2px solid var(--acc);outline-offset:4px}
+/* tape + pin, like the old polaroid wall */
+.sk-card::before{content:"";position:absolute;z-index:2;top:-13px;left:34%;width:32%;height:24px;background:#a8c5a5b3;rotate:-3deg;pointer-events:none}
+.sk-card::after{content:"";position:absolute;z-index:3;top:-17px;left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 35% 35%,#fff8,transparent 45%) #c8694f;box-shadow:0 5px 6px #0005}
+.sk-paper{display:flex;flex-direction:column;gap:8px;width:100%;height:100%;padding:10px 10px 12px;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 24px 44px #0000002e;transition:translate .35s cubic-bezier(.2,.8,.2,1)}
+.sk-card.is-active:hover .sk-paper{translate:0 -6px}
+.sk-img{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:6px;background:var(--line)}
+.sk-img img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:none}
+.sk-img .bg{object-fit:cover;filter:blur(16px) brightness(.9) saturate(1.2);scale:1.3}
+.sk-img .fg{object-fit:contain}
+.sk-no{font:12px IBM Plex Mono,monospace;color:var(--mute)}
+/* text that slides up when you hover the centre card */
+.sk-over{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;gap:4px;padding:56px 14px 14px;color:#f4f4f0;
+  background:linear-gradient(transparent,#0b0d0bf0 58%);transform:translateY(102%);opacity:0;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.sk-over small{font:12px IBM Plex Mono,monospace;color:#a8c5a5}
+.sk-over strong{font:400 1.45rem/1.1 Instrument Serif,serif}
+.sk-over span{font-size:13px;line-height:1.4;color:#cfd3cc}
+.sk-card.is-active:hover .sk-over,.sk-card.is-active:focus-visible .sk-over{transform:none;opacity:1}
+/* caption + controls */
+.sk-cap{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:4.4em;margin-top:14px;text-align:center}
+.sk-cap small{font:13px IBM Plex Mono,monospace;color:var(--mute)}
+.sk-cap strong{max-width:640px;font:400 1.8rem/1.1 Instrument Serif,serif}
+.sk-cap span{max-width:560px;color:var(--mute);font-size:15px}
+@media (hover:hover){.sk-cap .t,.sk-cap .s{display:none}.sk-cap{min-height:0}}
+.sk-ctl{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:18px}
+.sk-btn{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:var(--card);box-shadow:0 4px var(--line);transition:translate .1s,box-shadow .1s,opacity .2s}
+.sk-btn:hover:not(:disabled){border-color:var(--acc)}
+.sk-btn:active:not(:disabled){translate:0 4px;box-shadow:none}
+.sk-btn:disabled{opacity:.35;cursor:default}
+.sk-dots{display:flex;align-items:center;gap:8px}
+.sk-dots button{width:10px;height:10px;border-radius:5px;border:2px solid var(--acc);transition:width .35s cubic-bezier(.2,.8,.2,1),background-color .25s}
+.sk-dots button.on{width:28px;background:var(--acc)}
+@media (width<=700px){.sk{--w:min(68vw,280px)}.sk-card::before{height:20px}}
+
+/* ---- enlarged view ---- */
+.sk-lb{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:56px 24px 32px;
+  background:#0a0b0af0;opacity:0;transition:opacity .3s}
+@supports (backdrop-filter:blur(1px)){.sk-lb{background:#0a0b0ad9;backdrop-filter:blur(12px)}}
+.sk-lb.on{opacity:1}
+.sk-lb-img{display:flex;box-shadow:0 30px 80px #0009;border-radius:8px;overflow:hidden}
+.sk-lb-img img{width:auto;height:auto;max-width:min(92vw,1100px);max-height:68svh;object-fit:contain;background:#fff;transition:none}
+.sk-lb-cap{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:760px;text-align:center;color:#f4f4f0}
+.sk-lb-cap small{font:13px IBM Plex Mono,monospace;color:#a8c5a5}
+.sk-lb-cap strong{font:400 clamp(1.6rem,3.4vw,2.6rem)/1.1 Instrument Serif,serif}
+.sk-lb-cap span{color:#b9bdb6;font-size:15px}
+.sk-lb-x{position:absolute;top:18px;right:18px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#f4f4f0;border:1px solid #ffffff40;background:#ffffff14}
+.sk-lb-x:hover{background:#ffffff26}

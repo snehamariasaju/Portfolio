@@ -1,0 +1,17 @@
+/* ScrollStack for #experience (see js/scrollstack.js) */
+#experience.scroll-stack{display:flex;flex-direction:column}
+.scroll-stack__anchor{height:0;flex:none}
+.scroll-stack__end{flex:none}
+.scroll-stack>.scroll-stack-card{
+  position:sticky;flex:none;transform-origin:50% 0;will-change:transform;
+  box-shadow:0 0 0 1px var(--line),0 -12px 40px -16px rgb(0 0 0/.3),0 24px 48px -24px rgb(0 0 0/.3);
+}
+.scroll-stack>.scroll-stack-card:hover{translate:none}
+.scroll-stack-card__shade{
+  position:absolute;inset:0;border-radius:inherit;background:#000;
+  opacity:var(--scroll-stack-dim,0);pointer-events:none;
+}
+
+/* body{overflow-x:hidden} made <body> a scroll container, which breaks position:sticky everywhere.
+   html already clips horizontal overflow, so use clip here (no scroll container, same visual result). */
+body{overflow-x:clip}

@@ -1,0 +1,39 @@
+.me{display:grid;gap:72px}
+.me p{margin:0 0 1em}
+.me-top{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.me .me-photo{margin:0;background:none;overflow:visible;position:relative;max-width:400px;width:100%}
+.me-photo::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--acc);border-radius:999px 999px 16px 16px}
+.me-photo img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 16px 16px}
+.me .me-hi{font:italic 2rem/1.2 Instrument Serif,serif;color:var(--acc)}
+.me .me-ghost{font:400 clamp(2.3rem,4.6vw,3.8rem)/1.08 Instrument Serif,serif;margin:0 0 28px;text-wrap:balance}
+.ghost .hint{color:var(--mute);opacity:.45}
+.ghost .rest{visibility:hidden}
+.ghost .caret{display:inline-block;width:2px;margin-right:-2px;height:.85em;background:var(--acc);vertical-align:-.08em;animation:me-blink 1s steps(1) infinite}
+.me-ghost kbd{display:inline-block;width:0;white-space:nowrap;font:600 .7rem Instrument Sans,sans-serif;color:var(--acc);vertical-align:super}
+.me-mid{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:start}
+.me .me-pull{font:400 1.9rem/1.3 Instrument Serif,serif;color:var(--acc);margin-top:1.2em}
+.me h3{font:400 1.8rem/1.2 Instrument Serif,serif;margin:0 0 16px}
+.me ul{list-style:none;margin:0;padding:0}
+.me li{padding:14px 0;border-top:1px solid var(--line);transition:padding-left .25s,color .25s}
+.me li:hover{padding-left:10px;color:var(--acc)}
+.me-approach{text-align:center;max-width:680px;margin:0 auto}
+.me .me-sign{font:italic 2.1rem/1.25 Instrument Serif,serif;margin:28px 0 0}
+.me .me-in.wait{opacity:0;translate:0 28px}
+.me .me-in{transition:opacity .8s,translate .8s cubic-bezier(.2,.8,.2,1),padding-left .25s}
+@keyframes me-blink{50%{opacity:0}}
+@media(max-width:760px){.me{gap:48px}.me-top,.me-mid{grid-template-columns:1fr;gap:40px}.me-photo{max-width:320px;justify-self:center;width:calc(100% - 36px)}}
+.me-story mark{color:inherit;background:linear-gradient(color-mix(in srgb,var(--acc) 28%,transparent) 0 0) 0 88%/100% .5em no-repeat;transition:background-size .8s ease var(--mark-delay,0s);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.blur span{transition:opacity .7s,filter .7s;transition-delay:var(--d)}
+.blur.wait span{opacity:0;filter:blur(10px)}
+.blur.wait mark{background-size:0 .5em}
+/* pixelated portrait: click to show the real photo */
+.me-photo.pixel{cursor:pointer}
+.me-photo.pixel:focus-visible{outline:2px solid var(--acc);outline-offset:24px}
+.me-photo canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:999px 999px 16px 16px;transition:opacity .6s}
+.me-photo.real canvas{opacity:0}
+/* half the gap between About and My Journey */
+.me .me-pull{margin-bottom:0}
+#about{padding-bottom:56px}
+#journey{padding-top:56px}
+@media(max-width:760px){#about{padding-bottom:32px}#journey{padding-top:32px}}
+.cursor-label{white-space:pre;text-align:center;line-height:1.3!important}
